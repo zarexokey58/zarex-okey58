@@ -1,0 +1,9 @@
+SETUP {
+  ok: true,
+  version: 7,
+  rooms: 250,
+  seats: 1000,
+  maxRooms: 500,
+  maxSeats: 1000
+}
+{"players":1000,"tables":250,"cycles":5105,"errors":0,"p95_ms":3,"elapsed_s":15}
