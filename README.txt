@@ -1,10 +1,8 @@
-ZAREX OKEY 58 — Sürüm 2 — robot oyuncular
+ZAREX OKEY 58 — V3 — Masa yönetimi
+Mevcut GitHub projesinin kök dizininde server.js, index.html ve README.txt dosyalarını güncelle. package.json değişmez. Render otomatik dağıtımı açıksa yeni sürüm yayınlanır. Güncellemede RAM'deki masalar silinir.
+Masa sahibi masa açar, oyuncular kodla katılım isteği gönderir. Sahibi onaylar veya reddeder. En az iki gerçek oyuncu ile oyun başlatılır; boş koltukları robotlar doldurur. Bekleme salonunda oyuncu çıkarılabilir. Oyun sırasında duraklat/devam et veya oyunu bitir; ardından bekleme salonuna dön. Masayı kapat herkes için oyunu kapatır. Masanın sahibi oluşturduğu tarayıcı oturumuyla tanınır; kalıcı yönetici hesabı değildir. Seyirciler taşları ve katılım isteklerini göremez. Sohbet, para, jeton yok.
+Sınırlar: normal Okey prototipi, yerel API testleri yapıldı; gerçek telefon ve yük testleri gerekli. Masa verisi RAM'dedir. TikTok Mini Games entegrasyonu ve yayın başlangıcı/sonu otomasyonu yoktur. Yayın bittiğinde masa sahibi manuel kapatır. 101 ve kalıcı hesap yoktur. Mevcut masa şifresi seyirciye uygulanmaz; seyirci kodla izler.
 
-Render kurulumu:
-1. Bu ZIP'i aç. GitHub'da yeni bir repository oluştur ve içindeki server.js, index.html, package.json dosyalarını kök dizine yükle.
-2. Render > New Web Service > GitHub repository seç. Runtime Node; Build Command: npm install; Start Command: npm start. Ücretsiz plan mevcutsa onu seç.
-3. Deploy sonrası Render'ın verdiği HTTPS adresini aç. Masa aç, kodu diğer oyunculara gönder. En az iki gerçek oyuncu katılınca Robotlarla başlat ile boş koltukları doldur; dört gerçek oyuncuyla normal başlat. Robotlar temel strateji kullanır. Ayrı bir tarayıcı/telefon üzerinden seyirci olarak aynı kodla izle.
-
-Yerel test: Node.js 20+ ile npm start, sonra http://localhost:3000.
-
-Sınırlar: normal Okey prototipi; 101, kalıcı hesaplar, moderasyon, gelişmiş puanlama, yeniden bağlanma ve TikTok entegrasyonu henüz yok. Masa verisi RAM'de kalır, sunucu yeniden başlarsa silinir. Masa şifresi yalnızca oyuncu katılımına uygulanır; seyirci kodla izleyebilir. Canlı yayından önce gerçek cihazlarda test gerekli. TikTok ekran paylaşımı hesabın özelliğine bağlıdır. Üretim ortamı için ek güvenlik ve yük testleri gerekli.
+V4 — Yayıncı modu
+GitHub kök dizininde server.js ve index.html dosyalarını güncelle, yeni live.html dosyasını da ekle. README.txt isteğe bağlı; package.json değişmez. Render otomatik dağıtımı açıksa günceller. Yeniden dağıtım mevcut RAM masalarını siler, yeni masa aç.
+Masada Yayıncı modu düğmesi yeni sekmede /live?room=MASAKODU açar; bu ekran oyuncu oturumu kullanmaz. Sunucudan yalnızca açık bilgiler gelir. TikTok ekran paylaşımı ayrıca yapılır; TikTok hesabına otomatik entegrasyon yoktur. Seyirci sayısı son 15 saniyede bu ekranı sorgulayan oturumların sayısıdır, TikTok seyircisi değildir. Masa kodu olan herkes izleyebilir (V3 davranışı korunur). Oyuncu daveti ayrı sekme açar. Seyirci sayımı 2000 oturumla sınırlıdır. Sohbet veya ücret yok.
